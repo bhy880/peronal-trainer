@@ -13,14 +13,20 @@ function TrainingCalendar() {
     getTrainings()
       .then((data: Training[]) =>
         setEvents(
-          data.map(t => ({
-            id: t.id,
-            title: t.activity + (t.customer
-              ? " / " + t.customer.firstname + " " + t.customer.lastname
-              : ""),
-            start: dayjs(t.date).format("YYYY-MM-DDTHH:mm:ss"),
-            end: dayjs(t.date).add(t.duration, "minute").format("YYYY-MM-DDTHH:mm:ss"),
-          }))
+          data
+            .filter(t => t.date && dayjs(t.date).isValid())
+            .map(t => {
+              const start = dayjs(t.date);
+              const duration = Number(t.duration) > 0 ? Number(t.duration) : 60;
+              return {
+                id: t.id,
+                title: (t.activity ?? "") + (t.customer
+                  ? " / " + t.customer.firstname + " " + t.customer.lastname
+                  : ""),
+                start: start.format("YYYY-MM-DDTHH:mm:ss"),
+                end: start.add(duration, "minute").format("YYYY-MM-DDTHH:mm:ss"),
+              };
+            })
         )
       )
       .catch(err => console.error(err));
