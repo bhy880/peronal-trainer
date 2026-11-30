@@ -5,6 +5,7 @@ import App from './App';
 import CustomerList from './components/CustomerList';
 import TrainingList from './components/TrainingList';
 import TrainingCalendar from './components/TrainingCalendar';
+import Statistics from "./components/Statistics";
 
 const router = createBrowserRouter([
   {
@@ -14,6 +15,7 @@ const router = createBrowserRouter([
       {path: 'customers', element: <CustomerList />},
       { path: 'trainings', element: <TrainingList /> },
       { path: 'calendar', element: <TrainingCalendar />},
+      { path: 'statistics', element: <Statistics /> },
       {index: true, element: <CustomerList/>}
     ],
   },

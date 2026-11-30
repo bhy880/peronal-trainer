@@ -8,6 +8,7 @@ import { Link, Outlet } from "react-router-dom";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
+
 function App() {
   return (
     <Container maxWidth="lg">
@@ -24,6 +25,9 @@ function App() {
           </Button>
           <Button color="inherit" component={Link} to= "/calendar">
             Calendar
+          </Button>
+          <Button color="inherit" component={Link} to="/statistics">
+          Statistics
           </Button>
         </Toolbar>
       </AppBar>
